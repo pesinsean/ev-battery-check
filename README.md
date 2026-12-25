@@ -10,7 +10,11 @@ In May 2024 I wrote an undergraduate paper on the future of lithium-ion batterie
 
 [![The EV battery check page: a chart of battery pack prices against the forecast in the paper](docs/screenshot.png)](https://pesinsean.github.io/ev-battery-check/)
 
-## Results
+## Background
+
+I wrote the paper on my own for an economics independent study (ECON 450) at Hobart and William Smith Colleges, and submitted it in May 2024. The original text is in [paper/original-2024.md](paper/original-2024.md). [paper/paper.md](paper/paper.md) is the same paper with small edits from December 2026, all listed in [paper/changes.md](paper/changes.md). The page, data and tests are new.
+
+## Check against published numbers
 
 - **Price.** The 2025 forecast works out to $124 per kilowatt-hour in 2026 dollars. The real price was $111. It rose to $117 in 2026, so prices now have to fall about 7% a year to reach the 2030 forecast.
 - **Minerals.** If every car used a battery with cobalt, cobalt would run short first, after about 900 million cars. Without cobalt, lithium runs short first, after about 4.2 billion.
@@ -57,7 +61,7 @@ CI also checks the JavaScript with ESLint. To do the same, run `npm ci` and then
 - U.S. Geological Survey, Mineral Commodity Summaries 2019, 2024 and [2026](https://pubs.usgs.gov/publication/mcs2026)
 - National Renewable Energy Laboratory, [Grid-Scale Energy Storage Technologies Primer](https://doi.org/10.2172/1808490) (2021)
 
-The paper was written for an economics independent study (ECON 450) at Hobart and William Smith Colleges. Sean Pesin wrote it in 2024, and it was lightly edited in December 2026. Sean and Claude built the page, data and tests together.
+Built with Claude.
 
 ## License
 
