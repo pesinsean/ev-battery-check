@@ -114,7 +114,7 @@ According to Bowen et al. (2021), currently, the Na-S battery is mostly used for
 
 ### Nickel-metal hydride (NiMH) Battery Technology
 
-NiMH batteries tend to have energy densities of around 60 – 120 Wh/L and power density of around 300 – 600 W/L (TechieScience Core SME, 2023). It has a wide range of operating temperatures of around -30 – 70 °C (Reddy, 2011, as cited in Fan et al., 2020). Its round-trip efficiency is also lower than that of the LIB, being around 70% (Goldie-Scot, 2019; Pillot, 2017; Cruz, 2018, as cited in Kebede et al., 2022). It also has a relatively long cycle life, being around 3000 cycles (Chen et al., 2021).
+NiMH batteries tend to have energy densities of around 40 – 110 Wh/kg and power density of around 200 – 1,200 W/kg (Fan et al., 2020). It has a wide range of operating temperatures of around -30 – 70 °C (Reddy, 2011, as cited in Fan et al., 2020). Its round-trip efficiency is also lower than that of the LIB, being around 70% (Goldie-Scot, 2019; Pillot, 2017; Cruz, 2018, as cited in Kebede et al., 2022). It also has a long cycle life (Fan et al., 2020).
 
 The NiMH battery has many advantages. It has relatively high energy density, has good high-rate and high-temperature capabilities, has a long cycle and shelf life, good charge retention on top of rapid charge capability, high safety (including in charge and discharge) that can also be operated at high voltages, tolerance to abusive overcharging and overdischarging, and is environmentally acceptable with recyclable materials. However, it is relatively costly and has decreased performance under lower temperatures (Reddy, 2011, as cited in Fan et al., 2020).
 
@@ -192,8 +192,6 @@ Bowen, T., Chernyakhovskiy, I., Xu, K., Gadzanku, S., & Coney, K. (2021). USAID 
 
 Carey, J. (2023). The other benefit of electric vehicles. Proceedings of the National Academy of Sciences, 120(3), e2220923120. https://doi.org/10.1073/pnas.2220923120
 
-Chen, X., Chu, A., Li, D., Yuan, Y., Fan, X., & Deng, Y. (2021). Development of the cycling life model of Ni-MH power batteries for hybrid electric vehicles based on real-world operating conditions. Journal of Energy Storage, 34, 101999. https://doi.org/10.1016/j.est.2020.101999
-
 Dai, Q., Spangenberger, J., Ahmed, S., Gaines, L., Kelly, J. C., & Wang, M. (2019). EverBatt: A Closed-loop Battery Recycling Cost and Environmental Impacts Model (ANL-19/16). Argonne National Laboratory (ANL), Argonne, IL (United States). https://doi.org/10.2172/1530874
 
 Fan, X., Liu, B., Liu, J., Ding, J., Han, X., Deng, Y., Lv, X., Xie, Y., Chen, B., Hu, W., & Zhong, C. (2020). Battery Technologies for Grid-Level Large-Scale Electrical Energy Storage. Transactions of Tianjin University, 26(2), 92–103. https://doi.org/10.1007/s12209-019-00231-w
@@ -261,8 +259,6 @@ Shrestha, S., Baral, B., Shah, M., Chitrakar, S., & Shrestha, B. P. (2022). Meas
 Statista Research Department. (2023a, December 8). Lithium-ion battery price worldwide from 2013 to 2023 (in 2023 U.S. dollars per kilowatt-hour). Statista. https://www.statista.com/statistics/883118/global-lithium-ion-battery-pack-costs/
 
 Statista Research Department. (2023b, October 19). Size of the global battery market from 2018 to 2021, with a forecast through 2030, by technology (in million U.S. dollars). Statista. https://www.statista.com/statistics/1339880/global-battery-market-size-by-technology/
-
-TechieScience Core SME. (2023, August 4). Energy Density vs. Power Density in Batteries: Exploring the Key Differences - TechieScience. https://techiescience.com/energy-density-vs-power-density-in-batteries/ (page did not load in December 2026)
 
 Tong, S., Fung, T., Klein, M. P., Weisbach, D. A., & Park, J. W. (2017). Demonstration of reusing electric vehicle battery for solar energy storage and demand side management. Journal of Energy Storage, 11, 200–210. https://doi.org/10.1016/j.est.2017.03.003
 

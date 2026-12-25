@@ -31,15 +31,15 @@ The 10% is calculated here. The forecast of $113 in 2023 dollars is about $124 i
 
 **Units (p. 10).** Wh/kg-1 and Wh L-1 are now Wh/kg and Wh/L.
 
-**Links.** Three web pages in the reference list no longer open. The list now says so, and gives a republished copy for one of them.
+**Nickel-metal hydride batteries (p. 18).** The source for the energy and power figures no longer loads, and the 3,000 cycles couldn't be found in the parts of Chen et al. (2021) that are free to read. The paper now uses the energy and power figures in Fan et al. (2020), which are per kilogram like most of the others, and doesn't give a number of cycles. Both old sources are off the reference list.
+
+**Links.** Two web pages in the reference list no longer open. The list now says so, and gives a republished copy for one of them.
 
 ## Left as written
 
 **Energy per kilogram (p. 14).** The 210 to 325 Wh/kg for lithium-ion matches Bowen et al. (2021). The best nickel and cobalt batteries reached 265 Wh/kg in 2026 (IEA, 2026), so 325 looks high.
 
 **Reserves and prices (p. 10).** The paper says growing reserves partly explain falling battery prices, but doesn't test it. For the 2024 drop, BloombergNEF (2024) pointed to factory overcapacity, scale, cheap metals and the move to LFP.
-
-**Nickel-metal hydride batteries (p. 18).** The source for the energy and power figures no longer loads. The 3,000 cycles couldn't be found in the parts of Chen et al. (2021) that are free to read, which give a different figure for hybrid cars.
 
 **Flow batteries in cars (p. 17).** The paper cites Alotto et al. (2014) for the idea that future systems may suit electric cars. That line wasn't in the parts of the article that could be read.
 
@@ -64,6 +64,8 @@ Bowen, T., Chernyakhovskiy, I., Xu, K., Gadzanku, S., & Coney, K. (2021). *USAID
 Chen, X., Chu, A., Li, D., Yuan, Y., Fan, X., & Deng, Y. (2021). Development of the cycling life model of Ni-MH power batteries for hybrid electric vehicles based on real-world operating conditions. *Journal of Energy Storage, 34*, 101999. https://doi.org/10.1016/j.est.2020.101999
 
 Environmental Protection Agency. (n.d.). *Global greenhouse gas overview*. Retrieved December 24, 2026, from https://www.epa.gov/ghgemissions/global-greenhouse-gas-overview
+
+Fan, X., Liu, B., Liu, J., Ding, J., Han, X., Deng, Y., Lv, X., Xie, Y., Chen, B., Hu, W., & Zhong, C. (2020). Battery technologies for grid-level large-scale electrical energy storage. *Transactions of Tianjin University, 26*(2), 92–103. https://doi.org/10.1007/s12209-019-00231-w
 
 Frith, J. T., Lacey, M. J., & Ulissi, U. (2023). A non-academic perspective on the future of lithium-based batteries. *Nature Communications, 14*(1), 420. https://doi.org/10.1038/s41467-023-35933-2
 
