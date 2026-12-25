@@ -3,7 +3,8 @@ const assert = require('assert'),
   fs = require('fs'),
   path = require('path'),
   B = require('../battery.js'),
-  build = require('../build.js');
+  build = require('../build.js'),
+  charts = require('../charts.js');
 const read = (f) => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
 const flat = (s) => s.replace(/\\/g, '').replace(/\s+/g, ' ');
 const near = (a, b, tol) => assert.ok(Math.abs(a - b) <= tol, `${a} vs ${b}`);
@@ -13,6 +14,20 @@ const t = (name, f) => {
 };
 
 t('data.js matches the CSV files', () => assert.strictEqual(read('data.js'), build.render()));
+
+t('the charts in the paper match the CSV files', () => {
+  for (const [name, svg] of Object.entries(charts.draw()))
+    assert.strictEqual(read(`paper/charts/${name}.svg`), svg, name);
+});
+
+t('the updated paper uses the same results as the page', () => {
+  const paper = flat(read('paper/paper.md')),
+    billions = (o) => Math.round(B.limit(o).millionCars / 100) / 10;
+  assert.strictEqual(billions(), 0.9);
+  assert.strictEqual(billions({ battery: 'lfp' }), 4.2);
+  for (const s of ['around 900 million cars', 'around 4.2 billion cars', 'about $124 and $87', 'about 10% lower', 'about 7% per year'])
+    assert.ok(paper.includes(s), s);
+});
 
 t('the CSV reader handles quotes, blanks and numbers', () =>
   assert.deepStrictEqual(build.parse('a,b,c\n1,"x, y",\n'), [{ a: 1, b: 'x, y', c: null }]));
@@ -68,10 +83,10 @@ t('demand more than doubled from 2022 to 2025', () => {
 
 t('cell weight, worked by hand', () => assert.strictEqual(B.cellWeight(75, 50), 1500));
 
-t('every quote is word for word in the paper', () => {
-  const paper = flat(read('paper/paper.md'));
+t('every quote is word for word in the 2024 paper', () => {
+  const paper = flat(read('paper/original-2024.md'));
   let n = 0;
-  for (const f of ['index.html', 'README.md', 'paper/corrections.md'])
+  for (const f of ['index.html', 'README.md', 'paper/changes.md'])
     for (const [, quote] of flat(read(f)).matchAll(/“([^”]+)” \(Pesin/g)) {
       assert.ok(paper.includes(quote), `${f}: ${quote}`);
       n++;

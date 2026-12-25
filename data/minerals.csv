@@ -1,7 +1,7 @@
-mineral,kg_per_nmc_car,in_lfp_cell,reserves_2019_mt,reserves_2024_mt,reserves_2026_mt
-Cobalt,13.3,no,6.9,11,12
-Nickel,39.9,no,89,130,140
-Lithium,8.9,yes,14,28,37
-Graphite,66.3,yes,300,280,310
-Copper,53.2,yes,830,1000,980
-Manganese,24.5,no,760,1900,1800
+mineral,kg_per_nmc_car,in_lfp_cell,reserves_2019_mt,reserves_2024_mt,reserves_2026_mt,resources_2026_mt
+Cobalt,13.3,no,6.9,11,12,25
+Nickel,39.9,no,89,130,140,350
+Lithium,8.9,yes,14,28,37,150
+Graphite,66.3,yes,300,280,310,800
+Copper,53.2,yes,830,1000,980,1500
+Manganese,24.5,no,760,1900,1800,

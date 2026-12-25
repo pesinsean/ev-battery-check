@@ -109,7 +109,8 @@ const BatteryData = {
       "in_lfp_cell": "no",
       "reserves_2019_mt": 6.9,
       "reserves_2024_mt": 11,
-      "reserves_2026_mt": 12
+      "reserves_2026_mt": 12,
+      "resources_2026_mt": 25
     },
     {
       "mineral": "Nickel",
@@ -117,7 +118,8 @@ const BatteryData = {
       "in_lfp_cell": "no",
       "reserves_2019_mt": 89,
       "reserves_2024_mt": 130,
-      "reserves_2026_mt": 140
+      "reserves_2026_mt": 140,
+      "resources_2026_mt": 350
     },
     {
       "mineral": "Lithium",
@@ -125,7 +127,8 @@ const BatteryData = {
       "in_lfp_cell": "yes",
       "reserves_2019_mt": 14,
       "reserves_2024_mt": 28,
-      "reserves_2026_mt": 37
+      "reserves_2026_mt": 37,
+      "resources_2026_mt": 150
     },
     {
       "mineral": "Graphite",
@@ -133,7 +136,8 @@ const BatteryData = {
       "in_lfp_cell": "yes",
       "reserves_2019_mt": 300,
       "reserves_2024_mt": 280,
-      "reserves_2026_mt": 310
+      "reserves_2026_mt": 310,
+      "resources_2026_mt": 800
     },
     {
       "mineral": "Copper",
@@ -141,7 +145,8 @@ const BatteryData = {
       "in_lfp_cell": "yes",
       "reserves_2019_mt": 830,
       "reserves_2024_mt": 1000,
-      "reserves_2026_mt": 980
+      "reserves_2026_mt": 980,
+      "resources_2026_mt": 1500
     },
     {
       "mineral": "Manganese",
@@ -149,7 +154,8 @@ const BatteryData = {
       "in_lfp_cell": "no",
       "reserves_2019_mt": 760,
       "reserves_2024_mt": 1900,
-      "reserves_2026_mt": 1800
+      "reserves_2026_mt": 1800,
+      "resources_2026_mt": null
     }
   ],
   "chemistries": [

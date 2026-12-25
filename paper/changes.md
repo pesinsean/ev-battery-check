@@ -1,8 +1,21 @@
-# Corrections to the paper
+# What changed in the 2026 edition
 
-The paper is kept as submitted in May 2024. These are the problems found when checking it in December 2026. Page numbers are PDF pages of the original.
+[paper.md](paper.md) updates the paper submitted in May 2024. [original-2024.md](original-2024.md) has the original text. Page numbers below are PDF pages of the original.
 
-## Mistakes
+## Updated numbers
+
+| Topic | 2024 paper | 2026 edition |
+|---|---|---|
+| Pack price | $139 in 2023, in 2023 dollars | $117 in 2026, in 2026 dollars |
+| Electric vehicle battery demand | through 2022 | through 2025 |
+| Mineral reserves | 2024 U.S. Geological Survey report | 2026 report |
+| Cobalt supply from the DRC | 50% to 66% | 74% of 2025 mine production |
+| Cobalt-free (LFP) share | not given | over 55% in 2025 |
+| Sodium-ion | not covered | a short paragraph |
+
+The mineral limit calculation is new. The chart of the battery market by technology is gone, because its data can't be republished. The other four charts are redrawn from public data.
+
+## Mistakes fixed
 
 **Why prices rose in 2022 (p. 7).** The paper puts the rise down to “major battery manufacturers reporting lower utilization rates” (Pesin, 2024, PDF p. 7). BloombergNEF (2023) said that about 2023, when prices fell. It put the 2022 rise down to more expensive raw materials and components, and to inflation (BloombergNEF, 2022).
 
@@ -12,28 +25,28 @@ The paper is kept as submitted in May 2024. These are the problems found when ch
 
 **Growth in demand (p. 11).** The paper says demand grew more than tenfold since around 2007. Its source gives that growth for 2011 to 2021 (Frith et al., 2023).
 
-## Weak or out of date
+## Weak or out-of-date claims fixed
 
-**Cobalt-free batteries (p. 25).** The paper says they might reach the market later. LFP batteries, which have no cobalt, were just under 30% of electric vehicle batteries in 2022 (IEA, 2023). The paper describes LFP on page 20 but doesn't connect the two.
+**Cobalt-free batteries (p. 25).** The paper says they might reach the market later. LFP batteries, which have no cobalt, were just under 30% of electric vehicle batteries in 2022 (IEA, 2023). The paper described LFP on page 20 but didn't connect the two.
 
 **Recycling at 5% (p. 13).** The figure compares batteries collected with new batteries sold, so it isn't a recycling rate. The real rate isn't well known (Ritchie, 2024).
 
-**Energy per kilogram (p. 14).** The 210 to 325 Wh/kg for lithium-ion matches a table in Bowen et al. (2021). A second table in that report gives similar numbers per liter, not per kilogram. The best nickel and cobalt batteries reached 265 Wh/kg in 2026 (IEA, 2026), so 325 Wh/kg is probably a per-liter figure.
+**Energy per kilogram (p. 14).** The 210 to 325 Wh/kg for lithium-ion matches a table in Bowen et al. (2021). A second table in that report gives similar numbers per liter, not per kilogram. The best nickel and cobalt batteries reached 265 Wh/kg in 2026 (IEA, 2026), so 325 Wh/kg is probably a per-liter figure. The new edition uses the 2026 numbers, and gives power in watts per liter.
 
-**Cycle life (pp. 14 and 20).** The paper gives 1,000 to 2,000 cycles for lithium-ion and about 1,200 for NMC. The copy of Bowen et al. (2021) opened for this check gives 1,000 to 4,000 and 3,500 to 4,000. The paper may have used a different edition.
+**Cycle life (pp. 14 and 20).** The paper gives 1,000 to 2,000 cycles for lithium-ion and about 1,200 for NMC. The copy of Bowen et al. (2021) opened for this check gives 1,000 to 4,000 and 3,500 to 4,000. The new edition uses those. The 2024 paper may have used a different edition of the report.
 
 **Reserves and prices (p. 10).** The paper says growing reserves help explain falling battery prices. It doesn't test this. For the 2024 drop, BloombergNEF (2024) pointed to factory overcapacity, scale, cheap metals and the move to LFP instead.
 
-**Copper resources (p. 9).** The 2.1 billion metric tons includes about 600 million already mined. The U.S. Geological Survey (2026) now also gives 1.5 billion without it.
+**Copper resources (p. 9).** The 2.1 billion metric tons includes about 600 million already mined. The new edition uses 1.5 billion, which leaves that out (U.S. Geological Survey, 2026).
 
-## What was checked and matched
+## What was checked in the 2024 paper and matched
 
 - All 12 mineral reserve figures, against the 2019 and 2024 U.S. Geological Survey reports
 - The $139, $113 and $80 battery prices, against BloombergNEF (2023)
 - The growth in China's battery demand and car sales in 2022, against the IEA (2023)
 - The 98% fall in cell prices, against Frith et al. (2023)
 
-The rest of the paper's citations weren't checked.
+The rest of the original citations weren't checked, and those passages are unchanged.
 
 ## References
 
