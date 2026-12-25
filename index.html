@@ -1,0 +1,834 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>EV battery check</title>
+    <meta
+      name="description"
+      content="A 2024 paper on electric car batteries, checked against 2026 prices, demand and mineral reserves."
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,400;0,600;0,800;1,400&display=swap"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: light-dark(#fff, #14161c);
+        --ink: light-dark(#15171d, #eef0f5);
+        --mut: light-dark(#535866, #a9afbf);
+        --line: light-dark(#d9dce4, #333846);
+        --hero: light-dark(#f6cb45, #4d3c06);
+        --c1: light-dark(#1b3fc4, #6684f0);
+        --c2: light-dark(#d1331a, #e2694f);
+        --act: light-dark(#15171d, #f6cb45);
+        --on: light-dark(#fff, #14161c);
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          17px/1.55 'Work Sans',
+          system-ui,
+          sans-serif;
+        overflow-x: clip;
+      }
+      .w {
+        max-width: 1200px;
+        margin: auto;
+        padding-inline: clamp(16px, 4vw, 48px);
+      }
+      h1,
+      h2 {
+        font-weight: 800;
+        line-height: 1.1;
+        margin: 0;
+        text-wrap: balance;
+        letter-spacing: -0.015em;
+      }
+      h1 {
+        font-size: clamp(32px, 5vw, 56px);
+        max-width: 17em;
+      }
+      h2 {
+        font-size: clamp(25px, 3.1vw, 35px);
+      }
+      p {
+        margin: 0;
+        max-width: 66ch;
+      }
+      a {
+        color: inherit;
+        text-underline-offset: 3px;
+      }
+      :focus-visible {
+        outline: 3px solid var(--c1);
+        outline-offset: 2px;
+      }
+      header {
+        background: var(--hero);
+        padding-block: clamp(30px, 5vw, 54px);
+      }
+      .kick {
+        font-weight: 600;
+        margin-bottom: 14px;
+      }
+      .sub {
+        font-size: clamp(18px, 2vw, 21px);
+        margin-top: 16px;
+        max-width: 44em;
+      }
+      section {
+        padding-block: clamp(40px, 5.5vw, 70px);
+      }
+      section + section {
+        border-top: 1px solid var(--line);
+      }
+      .g {
+        display: grid;
+        grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+        gap: clamp(28px, 5vw, 64px);
+      }
+      .two {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: clamp(28px, 5vw, 64px);
+      }
+      .st {
+        display: grid;
+        gap: 14px;
+        align-content: start;
+      }
+      ul {
+        margin: 0;
+        padding-left: 21px;
+        display: grid;
+        gap: 10px;
+        max-width: 70ch;
+      }
+      label,
+      .lab {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        font-weight: 600;
+      }
+      output {
+        flex: none;
+        font-variant-numeric: tabular-nums;
+      }
+      input[type='range'] {
+        width: 100%;
+        height: 32px;
+        margin: 0;
+        accent-color: var(--act);
+        display: block;
+      }
+      .set {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 6px;
+      }
+      button {
+        font:
+          600 16px 'Work Sans',
+          sans-serif;
+        min-height: 44px;
+        padding: 8px 14px;
+        border: 1.5px solid currentColor;
+        border-radius: 6px;
+        background: none;
+        color: inherit;
+        cursor: pointer;
+      }
+      button[aria-pressed='true'] {
+        background: var(--act);
+        border-color: var(--act);
+        color: var(--on);
+      }
+      .big {
+        font-size: clamp(19px, 2.2vw, 24px);
+        font-weight: 800;
+        line-height: 1.3;
+        min-height: 2.6em;
+        max-width: none;
+      }
+      .note {
+        font-size: 15px;
+        color: var(--mut);
+      }
+      .key {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 18px;
+        font-size: 15px;
+        margin-block: 12px 6px;
+      }
+      .key span::before {
+        content: '';
+        display: inline-block;
+        width: 22px;
+        border-top: 3px var(--s, solid) var(--k);
+        margin-right: 7px;
+        vertical-align: 4px;
+      }
+      .plot {
+        position: relative;
+      }
+      .plot + .note {
+        margin-top: 10px;
+      }
+      .plot svg {
+        display: block;
+        width: 100%;
+        overflow: visible;
+      }
+      .plot text {
+        fill: var(--mut);
+        font-size: 14px;
+        font-variant-numeric: tabular-nums;
+      }
+      .plot text.v {
+        fill: var(--ink);
+        font-weight: 600;
+      }
+      .tip {
+        position: absolute;
+        top: 0;
+        pointer-events: none;
+        background: var(--ink);
+        color: var(--bg);
+        font-size: 14px;
+        line-height: 1.4;
+        padding: 7px 10px;
+        border-radius: 5px;
+        width: max-content;
+        max-width: 230px;
+      }
+      .bar {
+        margin-bottom: 16px;
+      }
+      .bar p {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        max-width: none;
+        margin-bottom: 4px;
+        font-weight: 600;
+      }
+      .bar p span:last-child {
+        flex: none;
+        font-variant-numeric: tabular-nums;
+      }
+      .tr {
+        height: 26px;
+        background: color-mix(in srgb, var(--line) 45%, transparent);
+      }
+      .tr i {
+        display: block;
+        height: 100%;
+        border-radius: 0 4px 4px 0;
+        background: var(--c1);
+        transition: width 0.2s;
+      }
+      .bar.hit .tr i {
+        background: var(--c2);
+      }
+      .bar.off .tr i {
+        border-radius: 0;
+      }
+      .bar.none {
+        color: var(--mut);
+      }
+      .cols {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: 1fr;
+        gap: clamp(6px, 1.5vw, 16px);
+        height: 270px;
+      }
+      .cols div {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        text-align: center;
+        font-size: 15px;
+        font-variant-numeric: tabular-nums;
+      }
+      .cols b {
+        font-weight: 600;
+        line-height: 1.25;
+      }
+      .cols i {
+        display: block;
+        background: var(--c1);
+        border-radius: 4px 4px 0 0;
+        margin-top: 4px;
+      }
+      .cols .proj i {
+        background: repeating-linear-gradient(45deg, var(--c1) 0 3px, transparent 3px 8px);
+        border: 1.5px solid var(--c1);
+        border-bottom: 0;
+      }
+      .cols span {
+        border-top: 1px solid var(--mut);
+        padding-top: 4px;
+        color: var(--mut);
+      }
+      .scroll {
+        overflow-x: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-variant-numeric: tabular-nums;
+      }
+      th,
+      td {
+        text-align: left;
+        vertical-align: top;
+        padding: 13px 18px 13px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .score {
+        min-width: 720px;
+      }
+      .score td:last-child {
+        font-weight: 800;
+        white-space: nowrap;
+      }
+      details table {
+        max-width: 460px;
+        margin-top: 8px;
+      }
+      details td,
+      details th {
+        padding-block: 5px;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+        padding-block: 8px;
+      }
+      footer {
+        background: light-dark(#15171d, #0b0c10);
+        color: #eef0f5;
+        padding-block: 40px;
+      }
+      footer li,
+      footer p {
+        font-size: 15px;
+        overflow-wrap: anywhere;
+      }
+      @media (max-width: 860px) {
+        .g,
+        .two {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tr i {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="w">
+        <p class="kick">An undergraduate paper on electric car batteries, two and a half years later</p>
+        <h1>The paper got lithium-ion right and underrated cobalt-free batteries</h1>
+        <p class="sub">
+          Lithium-ion still runs electric cars, and by 2025 packs cost 10% less than the forecast the paper
+          cited. But it called cobalt-free batteries something for the future. In 2025 they made up more than
+          half of the batteries that went into new electric vehicles.
+        </p>
+      </div>
+    </header>
+    <main>
+      <section>
+        <div class="w g">
+          <div class="st">
+            <h2>Can packs still hit the 2030 price?</h2>
+            <p>
+              The paper cited a forecast of $80 per kilowatt-hour in 2030. That is $87 in 2026 dollars. Pack
+              prices rose 5% in 2026, so they now have to fall about 7% a year to get there.
+            </p>
+            <div>
+              <label for="chg"><span>Price change each year after 2026</span><output id="o-chg"></output></label>
+              <input type="range" id="chg" min="-20" max="10" step="0.1" />
+              <div class="set" role="group" aria-label="Set the yearly change">
+                <button type="button" data-chg="recent">Pace since 2023</button
+                ><button type="button" data-chg="flat">No change</button
+                ><button type="button" data-chg="rise">Rise like 2026</button>
+              </div>
+            </div>
+            <div>
+              <p class="lab"><span>Show prices from</span></p>
+              <div class="set" role="group" aria-label="First year on the chart">
+                <button type="button" data-from="2019">2019</button
+                ><button type="button" data-from="2013">2013</button>
+              </div>
+            </div>
+          </div>
+          <div>
+            <p class="big" id="say" aria-live="polite"></p>
+            <div class="key">
+              <span style="--k: var(--c1)">Actual price</span
+              ><span style="--k: var(--c1); --s: dotted">Your path</span
+              ><span style="--k: var(--c2); --s: dashed">Forecast the paper cited</span>
+            </div>
+            <div class="plot" id="plot"></div>
+            <p class="note">
+              Average lithium-ion pack price per kilowatt-hour, all uses, in 2026 dollars. The forecast was in
+              2023 dollars and is converted here. It gave 2025 and 2030 only, so the dashed line between
+              them is drawn in.
+            </p>
+            <details>
+              <summary>See the numbers</summary>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Year</th>
+                    <th>Actual</th>
+                    <th>Forecast</th>
+                  </tr>
+                </thead>
+                <tbody id="ptab"></tbody>
+              </table>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section>
+        <div class="w g">
+          <div class="st">
+            <h2>How many cars could known reserves build?</h2>
+            <p>
+              The paper listed how much of each mineral goes into an electric car, and how much is left to
+              mine. Put together, they show which mineral runs short first.
+            </p>
+            <div>
+              <p class="lab"><span>Battery</span></p>
+              <div class="set" role="group" aria-label="Battery type">
+                <button type="button" data-battery="nmc">With cobalt (NMC)</button
+                ><button type="button" data-battery="lfp">Cobalt-free (LFP)</button>
+              </div>
+            </div>
+            <div>
+              <p class="lab"><span>Reserves reported in</span></p>
+              <div class="set" role="group" aria-label="Year of the reserve estimates">
+                <button type="button" data-year="2019">2019</button
+                ><button type="button" data-year="2024">2024</button
+                ><button type="button" data-year="2026">2026</button>
+              </div>
+            </div>
+            <div>
+              <label for="share"><span>Share of reserves used for cars</span><output id="o-share"></output></label>
+              <input type="range" id="share" min="10" max="100" step="5" />
+            </div>
+          </div>
+          <div>
+            <p class="big" id="lim" aria-live="polite"></p>
+            <div id="mins" style="margin-top: 18px"></div>
+            <p class="note">
+              Reserves are what is known and worth mining at today's prices, so they grow with exploration.
+              Lithium reserves went from 14 to 37 million metric tons between the 2019 and 2026 reports. This leaves
+              out recycling and synthetic graphite. It assumes a 75 kWh battery, and that an LFP car uses the
+              same lithium, graphite and copper as an NMC one.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section>
+        <div class="w">
+          <div class="two">
+            <div class="st">
+              <h2>Demand more than doubled in three years</h2>
+              <p>Batteries for electric vehicles, in gigawatt-hours a year. The paper's data ended in 2022.</p>
+              <div class="cols" id="dem"></div>
+              <p class="note">The striped bar is a projection from the International Energy Agency.</p>
+            </div>
+            <div class="st">
+              <h2>And most of it no longer needs cobalt</h2>
+              <p>Share of new electric vehicle batteries that are LFP, which has no cobalt or nickel.</p>
+              <div class="cols" id="lfp"></div>
+              <p class="note">
+                Bar heights use round numbers, because the source says just under 30%, over 40%, nearly 50% and
+                over 55%.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section>
+        <div class="w g">
+          <div class="st">
+            <h2>Why the older batteries stayed out of cars</h2>
+            <p>
+              The paper compared lithium-ion with lead-acid, sodium-sulfur and flow batteries. Weight settles
+              it for most of them. This is what the cells alone would weigh.
+            </p>
+            <div>
+              <label for="kwh"><span>Battery size</span><output id="o-kwh"></output></label>
+              <input type="range" id="kwh" min="30" max="120" step="5" />
+            </div>
+          </div>
+          <div>
+            <p class="big" id="wsay" aria-live="polite"></p>
+            <div id="wts" style="margin-top: 18px"></div>
+            <p class="note">
+              Uses the best energy per kilogram each source reports, so real packs weigh more. Sodium-sulfur is
+              light enough but has to run at 300 to 350 °C. Sodium-ion is new: the paper didn't cover it, and
+              factories for it have just over 1% of lithium-ion's capacity.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section>
+        <div class="w st">
+          <h2>How the paper's claims held up</h2>
+          <div class="scroll" tabindex="0" role="region" aria-label="Scorecard table">
+            <table class="score">
+              <thead>
+                <tr>
+                  <th style="width: 40%">What the paper said</th>
+                  <th>What happened</th>
+                  <th>Result</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    “I do not believe that the world is going to transition from LIBs to other battery
+                    technologies” (Pesin, 2024, PDF p. 25)
+                  </td>
+                  <td>
+                    Lithium-ion still dominates. LFP is a kind of lithium-ion battery, and sodium-ion is only
+                    starting to be made at scale.
+                  </td>
+                  <td>Held</td>
+                </tr>
+                <tr>
+                  <td>
+                    “2025 projected price being $113/kWh, and 2030 projected price being $80/kWh” (Pesin, 2024,
+                    PDF p. 8)
+                  </td>
+                  <td>
+                    In 2026 dollars, the 2025 forecast was $124 and the real price was $111. Prices then rose to
+                    $117 in 2026.
+                  </td>
+                  <td>Beat it, then slipped</td>
+                </tr>
+                <tr>
+                  <td>“I surmise that EV LIB demand will continue rising” (Pesin, 2024, PDF p. 13)</td>
+                  <td>From 550 gigawatt-hours in 2022 to about 1,200 in 2025.</td>
+                  <td>Held</td>
+                </tr>
+                <tr>
+                  <td>
+                    Cobalt-free cathode materials “might enter the market in the foreseeable future” (Pesin,
+                    2024, PDF p. 25)
+                  </td>
+                  <td>
+                    They already had. LFP was just under 30% of electric vehicle batteries in 2022 and over 55%
+                    in 2025.
+                  </td>
+                  <td>Missed</td>
+                </tr>
+                <tr>
+                  <td>
+                    “the worldwide reserves of said minerals has increased substantially” (Pesin, 2024, PDF p. 9)
+                  </td>
+                  <td>
+                    Since the 2024 report, lithium is up 32%, graphite 11%, cobalt 9% and nickel about 8%.
+                    Manganese is down 5% and copper 2%.
+                  </td>
+                  <td>Mostly held</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            The check also turned up mistakes in the paper, such as the reason it gave for the 2022 price rise.
+            They're listed in
+            <a href="https://github.com/pesinsean/ev-battery-check/blob/main/paper/corrections.md">corrections</a>.
+          </p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="w two">
+        <div class="st">
+          <h2>About this project</h2>
+          <p>
+            Sean Pesin wrote the paper in May 2024 for an economics independent study (ECON 450) at Hobart and
+            William Smith Colleges. Sean and Claude built this check together in December 2026.
+          </p>
+          <p>
+            <a href="https://github.com/pesinsean/ev-battery-check/blob/main/paper/paper.md">Read the paper</a
+            ><br /><a href="https://github.com/pesinsean/ev-battery-check">Code, data and tests on GitHub</a
+            ><br /><a href="https://claude.ai/artifact/MwC8mziKsFpnYRso3mtHgP">Sean's energy portfolio</a>
+          </p>
+        </div>
+        <div class="st">
+          <h2>Sources</h2>
+          <ul>
+            <li>
+              Pack prices: BloombergNEF,
+              <a
+                href="https://about.bnef.com/insights/clean-transport/battery-pack-prices-rise-5-to-117-per-kilowatt-hour-as-storage-demand-and-policy-changes-push-up-costs-bloombergnef/"
+                >December 2026</a
+              >
+              and
+              <a
+                href="https://about.bnef.com/insights/clean-energy/lithium-ion-battery-pack-prices-hit-record-low-of-139-kwh/"
+                >November 2023</a
+              >
+            </li>
+            <li>
+              Demand, LFP share and energy per kilogram: International Energy Agency, Global EV Outlook
+              <a href="https://www.iea.org/reports/global-ev-outlook-2023/trends-in-batteries">2023</a>,
+              <a href="https://www.iea.org/reports/global-ev-outlook-2024/trends-in-electric-vehicle-batteries"
+                >2024</a
+              >, <a href="https://www.iea.org/reports/global-ev-outlook-2025/electric-vehicle-batteries">2025</a>
+              and
+              <a href="https://www.iea.org/reports/global-ev-outlook-2026/electric-vehicle-batteries">2026</a>
+            </li>
+            <li>
+              Reserves: U.S. Geological Survey, Mineral Commodity Summaries 2019, 2024 and
+              <a href="https://pubs.usgs.gov/publication/mcs2026">2026</a>
+            </li>
+            <li>
+              Minerals in a car:
+              <a
+                href="https://www.iea.org/data-and-statistics/charts/minerals-used-in-electric-cars-compared-to-conventional-cars"
+                >International Energy Agency, 2021</a
+              >, as printed in the paper
+            </li>
+            <li>
+              Older batteries:
+              <a href="https://doi.org/10.2172/1808490">National Renewable Energy Laboratory, 2021</a>
+            </li>
+            <li>
+              Quotes: Pesin, S. (2024).
+              <i>Lithium and beyond: Exploring the future of the lithium-ion battery</i> [Unpublished
+              undergraduate paper]. Hobart and William Smith Colleges.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+    <script src="data.js"></script>
+    <script src="battery.js"></script>
+    <script>
+      {
+        const $ = (id) => document.getElementById(id),
+          B = Battery,
+          KEY = 'ev-battery-check',
+          DEFAULTS = {
+            chg: +(B.paceSince2023 * 100).toFixed(1),
+            from: 2019,
+            battery: 'nmc',
+            year: 2026,
+            share: 100,
+            kwh: 75,
+          },
+          VALID = {
+            chg: (v) => v >= -20 && v <= 10,
+            from: (v) => [2013, 2019].includes(v),
+            battery: (v) => ['nmc', 'lfp'].includes(v),
+            year: (v) => [2019, 2024, 2026].includes(v),
+            share: (v) => v >= 10 && v <= 100,
+            kwh: (v) => v >= 30 && v <= 120,
+          };
+        const s = { ...DEFAULTS };
+        try {
+          const saved = JSON.parse(localStorage.getItem(KEY)) || {};
+          for (const k in VALID)
+            if (typeof saved[k] === typeof DEFAULTS[k] && VALID[k](saved[k])) s[k] = saved[k];
+        } catch {}
+
+        const usd = (v) => '$' + Math.round(v),
+          pct = (v) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1) + '%',
+          cars = (m) =>
+            m >= 1000
+              ? (m / 1000).toFixed(m >= 10000 ? 0 : 1) + ' billion'
+              : Math.round(m).toLocaleString('en-US') + ' million',
+          kg = (v) => Math.round(v).toLocaleString('en-US') + ' kg';
+
+        const bar = (name, value, width, cls = '') =>
+          `<div class="bar ${cls}"><p><span>${name}</span><span>${value}</span></p><div class="tr"><i style="width:${width}%"></i></div></div>`;
+
+        function drawPrices() {
+          const box = $('plot'),
+            W = Math.max(280, box.clientWidth),
+            H = 340,
+            L = 44,
+            R = 46,
+            T = 26,
+            BOT = 28,
+            top = s.from === 2013 ? 900 : 210,
+            step = s.from === 2013 ? 300 : 50,
+            x = (yr) => L + ((yr - s.from) / (2030 - s.from)) * (W - L - R),
+            y = (v) => T + (1 - v / top) * (H - T - BOT),
+            line = (pts) => pts.map(([a, b], i) => `${i ? 'L' : 'M'}${x(a).toFixed(1)} ${y(b).toFixed(1)}`).join('');
+          const actual = B.D.prices.filter((r) => r.year >= s.from).map((r) => [r.year, r.price_2026usd_per_kwh]),
+            path = [2026, 2027, 2028, 2029, 2030].map((yr) => [yr, B.priceIn(yr, s.chg / 100)]),
+            fc = [2023, 2025, 2030].map((yr) => [yr, B.forecast[yr]]);
+          let g = '';
+          for (let v = 0; v <= top; v += step)
+            g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 8}" y="${y(v) + 5}" text-anchor="end">$${v}</text>`;
+          const every = s.from === 2013 || W < 480 ? 3 : 1;
+          for (let yr = 2030; yr >= s.from; yr -= every)
+            g += `<text x="${x(yr)}" y="${H - 6}" text-anchor="middle">${yr}</text>`;
+          const end = path[4][1],
+            goal = B.forecast[2030],
+            near = Math.abs(y(end) - y(goal)) < 17,
+            endY = near ? y(goal) + (end >= goal ? -9 : 9) + 5 : y(end) + 5,
+            goalY = near ? y(goal) + (end >= goal ? 9 : -9) + 5 : y(goal) + 5;
+          const dot = (p, c) =>
+            `<circle cx="${x(p[0])}" cy="${y(p[1])}" r="5" fill="${c}" stroke="var(--bg)" stroke-width="2"/>`;
+          box.innerHTML =
+            `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Pack prices fell from ${usd(actual[0][1])} in ${s.from} to $111 in 2025, then rose to $117 in 2026. The forecast reaches $87 in 2030 and your path reaches ${usd(end)}.">${g}` +
+            `<path d="${line(fc)}" fill="none" stroke="var(--c2)" stroke-width="2" stroke-dasharray="7 5"/>` +
+            `<path d="${line(actual)}" fill="none" stroke="var(--c1)" stroke-width="2.5"/>` +
+            `<path d="${line(path)}" fill="none" stroke="var(--c1)" stroke-width="3" stroke-dasharray="1 6" stroke-linecap="round"/>` +
+            fc.slice(1).map((p) => dot(p, 'var(--c2)')).join('') +
+            actual.map((p) => dot(p, 'var(--c1)')).join('') +
+            dot(path[4], 'var(--c1)') +
+            `<text class="v" x="${x(2026)}" y="${y(117) - 12}" text-anchor="middle">$117</text>` +
+            `<text class="v" x="${W - R + 9}" y="${endY}">${usd(end)}</text><text class="v" x="${W - R + 9}" y="${goalY}">${usd(goal)}</text>` +
+            `<line id="cross" y1="${T}" y2="${H - BOT}" stroke="var(--mut)" visibility="hidden"/></svg><div class="tip" hidden></div>`;
+          const svg = box.firstChild,
+            tip = box.lastChild,
+            cross = $('cross');
+          svg.onpointermove = (e) => {
+            const px = ((e.clientX - svg.getBoundingClientRect().left) / svg.clientWidth) * W,
+              yr = Math.min(2030, Math.max(s.from, Math.round(s.from + ((px - L) / (W - L - R)) * (2030 - s.from)))),
+              a = actual.find((p) => p[0] === yr),
+              f = fc.find((p) => p[0] === yr && yr > 2023),
+              u = yr > 2026 && path.find((p) => p[0] === yr);
+            tip.innerHTML =
+              `<b>${yr}</b>` +
+              (a ? `<br>Actual: ${usd(a[1])}` : '') +
+              (u ? `<br>Your path: ${usd(u[1])}` : '') +
+              (f ? `<br>Forecast: ${usd(f[1])}` : '');
+            tip.hidden = false;
+            tip.style.left = Math.min(Math.max(0, x(yr) + 12), W - tip.offsetWidth) + 'px';
+            cross.setAttribute('x1', x(yr));
+            cross.setAttribute('x2', x(yr));
+            cross.setAttribute('visibility', 'visible');
+          };
+          svg.onpointerleave = () => {
+            tip.hidden = true;
+            cross.setAttribute('visibility', 'hidden');
+          };
+          const gap = Math.round(end) - Math.round(goal);
+          $('say').textContent =
+            `Packs would cost ${usd(end)} per kilowatt-hour in 2030, ` +
+            (gap === 0
+              ? 'right on the forecast.'
+              : `$${Math.abs(gap)} ${gap > 0 ? 'above' : 'below'} the forecast the paper cited.`);
+        }
+
+        function drawMinerals() {
+          const o = { battery: s.battery, year: s.year, share: s.share / 100 },
+            all = B.carsByMineral(o).sort((a, b) => (a.millionCars ?? 1e9) - (b.millionCars ?? 1e9)),
+            lim = B.limit(o),
+            MAX = 5000;
+          $('mins').innerHTML = all
+            .map((m) =>
+              m.millionCars === null
+                ? bar(m.mineral, 'not in the battery', 0, 'none')
+                : bar(
+                    m.mineral + (m.mineral === lim.mineral ? ' (runs short first)' : ''),
+                    cars(m.millionCars) + ' cars' + (m.millionCars > MAX ? ', off the chart' : ''),
+                    Math.min(100, (m.millionCars / MAX) * 100),
+                    (m.mineral === lim.mineral ? 'hit' : '') + (m.millionCars > MAX ? ' off' : ''),
+                  ),
+            )
+            .join('');
+          const years = Math.round(lim.millionCars / 80);
+          $('lim').textContent = `${lim.mineral} runs short first, after ${cars(lim.millionCars)} cars. That's about ${years} ${years === 1 ? 'year' : 'years'} of new cars at today's rate of roughly 80 million a year.`;
+        }
+
+        function drawWeights() {
+          const w = B.D.chemistries.map((c) => ({ ...c, kg: B.cellWeight(s.kwh, c.best_wh_per_kg) })),
+            max = B.cellWeight(120, 50);
+          $('wts').innerHTML = w.map((c) => bar(c.battery, kg(c.kg), (c.kg / max) * 100)).join('');
+          const lead = w.find((c) => c.battery === 'Lead-acid'),
+            li = w.find((c) => c.battery.includes('LFP'));
+          $('wsay').textContent = `A ${s.kwh} kWh lead-acid battery would need at least ${kg(lead.kg)} of cells. LFP needs ${kg(li.kg)}.`;
+        }
+
+        const near = (a, b) => Math.abs(a - b) < 0.05,
+          CHG = { recent: DEFAULTS.chg, flat: 0, rise: 5 };
+        function show() {
+          $('chg').value = s.chg;
+          $('o-chg').textContent = pct(s.chg);
+          $('share').value = s.share;
+          $('o-share').textContent = s.share + '%';
+          $('kwh').value = s.kwh;
+          $('o-kwh').textContent = s.kwh + ' kWh';
+          document.querySelectorAll('[data-chg]').forEach((b) => b.setAttribute('aria-pressed', near(CHG[b.dataset.chg], s.chg)));
+          for (const k of ['from', 'battery', 'year'])
+            document.querySelectorAll(`[data-${k}]`).forEach((b) => b.setAttribute('aria-pressed', b.dataset[k] === String(s[k])));
+          drawPrices();
+          drawMinerals();
+          drawWeights();
+          try {
+            localStorage.setItem(KEY, JSON.stringify(s));
+          } catch {}
+        }
+
+        for (const id of ['chg', 'share', 'kwh'])
+          $(id).addEventListener('input', (e) => {
+            s[id] = +e.target.value;
+            show();
+          });
+        document.addEventListener('click', (e) => {
+          const d = e.target.closest('button')?.dataset;
+          if (!d) return;
+          if (d.chg) s.chg = CHG[d.chg];
+          if (d.from) s.from = +d.from;
+          if (d.year) s.year = +d.year;
+          if (d.battery) s.battery = d.battery;
+          show();
+        });
+
+        const col = (r, v, max, label) =>
+          `<div class="${r.status === 'projection' ? 'proj' : ''}"><b>${label}</b><i style="height:${(v / max) * 200}px"></i><span>${r.year}</span></div>`;
+        $('dem').innerHTML = B.D.demand
+          .map((r) => col(r, r.ev_battery_gwh, 3000, r.ev_battery_gwh.toLocaleString('en-US')))
+          .join('');
+        const SAY = { 2022: 'under 30%', 2023: 'over 40%', 2024: 'nearly 50%', 2025: 'over 55%' };
+        $('lfp').innerHTML = B.D.demand
+          .filter((r) => r.lfp_share_pct)
+          .map((r) => col(r, r.lfp_share_pct, 60, SAY[r.year]))
+          .join('');
+        $('ptab').innerHTML = [...B.D.prices.map((r) => r.year), 2030]
+          .map(
+            (yr) =>
+              `<tr><td>${yr}</td><td>${yr <= 2026 ? '$' + B.price(yr) : ''}</td><td>${yr > 2023 && B.forecast[yr] ? usd(B.forecast[yr]) : ''}</td></tr>`,
+          )
+          .join('');
+        let last = 0;
+        new ResizeObserver(() => {
+          if ($('plot').clientWidth !== last) {
+            last = $('plot').clientWidth;
+            drawPrices();
+          }
+        }).observe($('plot'));
+        show();
+      }
+    </script>
+  </body>
+</html>

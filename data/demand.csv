@@ -1,0 +1,7 @@
+year,ev_battery_gwh,lfp_share_pct,status,how_the_source_says_it
+2021,330,,actual,about 330 GWh
+2022,550,30,actual,"550 GWh; LFP just under 30%"
+2023,750,40,actual,"more than 750 GWh; LFP more than 40%"
+2024,950,50,actual,"more than 950 GWh; LFP nearly 50%"
+2025,1200,55,actual,"1.2 TWh; LFP over 55%"
+2030,3000,,projection,almost 3 TWh

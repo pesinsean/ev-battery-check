@@ -1,0 +1,7 @@
+battery,best_wh_per_kg,group,source
+Lithium-ion with nickel and cobalt (NMC),265,lithium-ion,IEA 2026
+Sodium-sulfur,240,other,NREL 2021
+Lithium-ion with iron (LFP),205,lithium-ion,IEA 2026
+Sodium-ion,175,other,IEA 2026
+Lead-acid,50,other,NREL 2021
+Flow battery,50,other,NREL 2021
