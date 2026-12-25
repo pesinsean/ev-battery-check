@@ -2,7 +2,7 @@
 
 [![Test](https://github.com/pesinsean/ev-battery-check/actions/workflows/test.yml/badge.svg)](https://github.com/pesinsean/ev-battery-check/actions/workflows/test.yml)
 
-In May 2024 I wrote an undergraduate paper on the future of lithium-ion batteries in electric cars. This checks it against what happened by December 2026, and updates the paper to match.
+In May 2024 I wrote an undergraduate paper on the future of lithium-ion batteries in electric cars. This checks it against what happened by December 2026.
 
 **Answer:** the paper was right that lithium-ion would stay on top, and packs got cheaper faster than the forecast it cited. It underrated cobalt-free batteries, which made up more than half of new electric vehicle batteries in 2025.
 
@@ -20,15 +20,14 @@ In May 2024 I wrote an undergraduate paper on the future of lithium-ion batterie
 
 | File | What it does |
 |---|---|
-| `paper/paper.md` | The paper, updated in December 2026 with newer numbers and fixes |
+| `paper/paper.md` | The paper, with small edits from December 2026 that add newer data and correct errors |
 | `paper/original-2024.md` | The paper's text as submitted in May 2024 |
-| `paper/changes.md` | What changed between the two, and what was checked |
+| `paper/changes.md` | Every edit, and what was checked |
 | `data/` | Prices, demand, mineral reserves and battery types, as CSV files |
 | `build.js` | Copies the CSV files into `data.js` |
-| `charts.js` | Draws the paper's four charts from the same data |
 | `battery.js` | Converts the forecast to 2026 dollars, projects prices, and works out mineral limits and cell weight |
 | `index.html` | The interactive page. Open it in a browser |
-| `tests/battery.test.js` | Checks the math, every result above, that the charts are current, and that quotes match the 2024 paper word for word |
+| `tests/battery.test.js` | Checks the math, every result above, that the paper uses the same numbers, and that quotes match the 2024 paper word for word |
 
 ## Run the tests
 
@@ -47,8 +46,8 @@ CI also checks the JavaScript with ESLint. To do the same, run `npm ci` and then
 - **An LFP car** is treated as the same car with no cobalt, nickel or manganese. In practice its lithium, graphite and copper would differ a little.
 - **Reserves aren't fixed.** They grow with exploration and higher prices. The limits compare minerals with each other and don't predict when anything runs out.
 - **Demand and LFP shares** are rounded, because the source gives them as nearly, about or more than.
-- **How sources were read.** BloombergNEF's releases and the U.S. Geological Survey tables were read directly. The International Energy Agency and National Renewable Energy Laboratory figures were read through a web reading tool. The kilograms per car are the ones printed in the paper, and weren't checked against the agency's data file.
-- **Charts.** Four of the original paper's five charts were built from Statista spreadsheets, and Statista limits who can republish its paid data. The updated paper has four new charts drawn from the original public sources.
+- **How sources were read.** BloombergNEF's releases and the U.S. Geological Survey tables were read directly. The International Energy Agency and National Renewable Energy Laboratory figures were read through a web reading tool. The kilograms per car match a published copy of the agency's chart, not its data file.
+- **Charts.** Four of the original paper's five charts were built from Statista spreadsheets, and Statista limits who can republish its paid data. The charts are left out of both versions, with a note where each one was.
 
 ## Sources
 
@@ -58,7 +57,7 @@ CI also checks the JavaScript with ESLint. To do the same, run `npm ci` and then
 - U.S. Geological Survey, Mineral Commodity Summaries 2019, 2024 and [2026](https://pubs.usgs.gov/publication/mcs2026)
 - National Renewable Energy Laboratory, [Grid-Scale Energy Storage Technologies Primer](https://doi.org/10.2172/1808490) (2021)
 
-The paper was written for an economics independent study (ECON 450) at Hobart and William Smith Colleges. Sean Pesin wrote it in 2024. Sean and Claude updated it and built the page, data and tests together in December 2026.
+The paper was written for an economics independent study (ECON 450) at Hobart and William Smith Colleges. Sean Pesin wrote it in 2024, and it was lightly edited in December 2026. Sean and Claude built the page, data and tests together.
 
 ## License
 

@@ -2,7 +2,7 @@
 
 Sean Pesin<br>Hobart and William Smith Colleges<br>ECON 450: Independent Study<br>May 9, 2024
 
-> **About this copy.** This is the text of the paper as submitted, including its mistakes, which are listed in [changes.md](changes.md). [paper.md](paper.md) is the updated edition. Three things differ from the original: the instructor's name is left out, the layout is Markdown, and the five charts are left out. Four of them were built from spreadsheets downloaded from Statista, which limits who can republish its paid data. Notes in square brackets mark where each chart was.
+> **About this copy.** This is the text of the paper as submitted, including its mistakes, which are listed in [changes.md](changes.md). [paper.md](paper.md) is the edited version. Three things differ from the original: the instructor's name is left out, the layout is Markdown, and the five charts are left out. Four of them were built from spreadsheets downloaded from Statista, which limits who can republish its paid data. Notes in square brackets mark where each chart was.
 
 ## Introduction
 

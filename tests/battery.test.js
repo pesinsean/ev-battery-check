@@ -3,8 +3,7 @@ const assert = require('assert'),
   fs = require('fs'),
   path = require('path'),
   B = require('../battery.js'),
-  build = require('../build.js'),
-  charts = require('../charts.js');
+  build = require('../build.js');
 const read = (f) => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
 const flat = (s) => s.replace(/\\/g, '').replace(/\s+/g, ' ');
 const near = (a, b, tol) => assert.ok(Math.abs(a - b) <= tol, `${a} vs ${b}`);
@@ -15,17 +14,22 @@ const t = (name, f) => {
 
 t('data.js matches the CSV files', () => assert.strictEqual(read('data.js'), build.render()));
 
-t('the charts in the paper match the CSV files', () => {
-  for (const [name, svg] of Object.entries(charts.draw()))
-    assert.strictEqual(read(`paper/charts/${name}.svg`), svg, name);
-});
-
-t('the updated paper uses the same results as the page', () => {
+t('the edited paper uses the same numbers as the page', () => {
   const paper = flat(read('paper/paper.md')),
-    billions = (o) => Math.round(B.limit(o).millionCars / 100) / 10;
-  assert.strictEqual(billions(), 0.9);
-  assert.strictEqual(billions({ battery: 'lfp' }), 4.2);
-  for (const s of ['around 900 million cars', 'around 4.2 billion cars', 'about $124 and $87', 'about 10% lower', 'about 7% per year'])
+    minerals = Object.fromEntries(B.D.minerals.map((m) => [m.mineral, m.reserves_2026_mt])),
+    row = (year) => B.D.demand.find((r) => r.year === year);
+  assert.strictEqual(B.price(2026), 117);
+  assert.deepStrictEqual(minerals, { Cobalt: 12, Nickel: 140, Lithium: 37, Graphite: 310, Copper: 980, Manganese: 1800 });
+  assert.deepStrictEqual([row(2022).ev_battery_gwh, row(2025).ev_battery_gwh], [550, 1200]);
+  assert.deepStrictEqual([row(2022).lfp_share_pct, row(2025).lfp_share_pct], [30, 55]);
+  for (const s of [
+    'about 10% lower than that projection',
+    'rose 5% in 2026, to $117/kWh in 2026 dollars',
+    'lithium (37 million metric tons), cobalt (12 million), nickel (more than 140 million), and graphite (310 million)',
+    'manganese (1.8 billion) and copper (980 million)',
+    'about 550 gigawatt-hours in 2022 to about 1,200 in 2025',
+    'just under 30% of EV batteries in 2022 to over 55% in 2025',
+  ])
     assert.ok(paper.includes(s), s);
 });
 
